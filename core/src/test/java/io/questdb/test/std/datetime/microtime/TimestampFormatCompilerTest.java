@@ -176,6 +176,12 @@ public class TimestampFormatCompilerTest {
     }
 
     @Test
+    public void testFormatDayOfWeekWithDayAndWeekOfYear() throws Exception {
+        assertFormat("Sun Sunday 1 7 2 01", "E EE u D w ww", "2024-01-07T12:00:00.000Z");
+        assertFormat("Sun Sunday 1 91 14 13", "E EE u D w ww", "2024-03-31T12:00:00.000Z");
+    }
+
+    @Test
     public void testFormatDayOfYear() {
         assertFormat("1", "D", "2010-01-01T00:00:00.000Z");
         assertFormat("69", "D", "2010-03-10T00:00:00.000Z");
